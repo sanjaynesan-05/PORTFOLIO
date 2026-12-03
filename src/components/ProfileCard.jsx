@@ -149,7 +149,7 @@ const ProfileCard = ({
             <img
               className="avatar"
               src={avatarUrl}
-              alt={`${name} avatar`}
+              alt={`${name} profile photo`}
               width="300"
               height="300"
               loading="eager"
@@ -161,7 +161,7 @@ const ProfileCard = ({
                   <div className="pc-mini-avatar">
                     <img
                       src={miniAvatarUrl || avatarUrl}
-                      alt={`${name} mini avatar`}
+                      alt={`${name} logo`}
                       width="64"
                       height="64"
                       loading="lazy"

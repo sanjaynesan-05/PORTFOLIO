@@ -23,7 +23,8 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
           {/* Background Image */}
           <img
             src={image}
-            alt={name}
+            alt={`${name} project screenshot`}
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
             loading="lazy"
           />
@@ -60,7 +61,8 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
               >
                 <img
                   src={github}
-                  alt="source code"
+                  alt={`${name} source code on GitHub`}
+                  loading="lazy"
                   className="z-20 w-6 h-6 sm:w-7 sm:h-7 cursor-pointer opacity-80 hover:opacity-100 transition-opacity duration-200 invert"
                 />
               </a>

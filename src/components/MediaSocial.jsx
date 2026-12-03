@@ -30,7 +30,7 @@ const RoleCard = ({ role, org, date, logos, logoBg = "#ffffff", index }) => (
             className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center ring-4 ring-tertiary overflow-hidden"
             style={{ background: logoBg }}
           >
-            <img src={logo} alt={`${org} logo`} className="w-[78%] h-[78%] object-contain" />
+            <img src={logo} alt={`${org} logo`} loading="lazy" decoding="async" className="w-[78%] h-[78%] object-contain" />
           </span>
         ))}
       </div>

@@ -132,7 +132,7 @@ const Lightbox = ({ index, onClose, onPrev, onNext }) => {
           key={design.id}
           src={design.large}
           decoding="async"
-          alt={design.title}
+          alt={`${design.title} – graphic design by Sanjay Nesan J`}
           onClick={(e) => e.stopPropagation()}
           className="max-w-full max-h-full object-contain rounded-lg shadow-2xl select-none gallery-fade-in"
           draggable={false}
@@ -236,7 +236,7 @@ const DesignGallery = () => {
             >
               <img
                 src={design.thumb}
-                alt={design.title}
+                alt={`${design.title} – graphic design by Sanjay Nesan J`}
                 loading="lazy"
                 decoding="async"
                 onLoad={() => setLoaded((s) => ({ ...s, [design.id]: true }))}

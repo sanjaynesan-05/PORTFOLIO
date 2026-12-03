@@ -62,7 +62,8 @@ const Tech = () => {
 
             <img
               src={tech.icon}
-              alt={tech.name}
+              alt={`${tech.name} logo`}
+              decoding="async"
               className="w-full h-full object-contain"
               loading="lazy"
             />

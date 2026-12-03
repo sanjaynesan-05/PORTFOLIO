@@ -18,7 +18,7 @@ const ServiceCard = ({ index, title, icon }) => {
     >
       <div className="green-pink-gradient p-[1px] rounded-[20px] shadow-card transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(191,97,255,0.4)]">
         <div className="bg-tertiary/90 rounded-[20px] py-6 px-8 min-h-[260px] flex flex-col items-center justify-center text-center">
-          <img src={icon} alt={title} className="w-16 h-16 object-contain mb-4 drop-shadow-lg" />
+          <img src={icon} alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async" className="w-16 h-16 object-contain mb-4 drop-shadow-lg" />
           <h3 className="text-white text-[18px] font-semibold">{title}</h3>
         </div>
       </div>

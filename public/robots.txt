@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanjay-nesan-j.web.app/sitemap.xml

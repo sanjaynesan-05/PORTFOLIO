@@ -28,7 +28,7 @@ const ExperienceCard = ({ experience }) => {
         <div className="flex justify-center items-center w-full h-full">
           <img
             src={experience.icon}
-            alt={experience.company_name}
+            alt={`${experience.company_name} logo`}
             className={`rounded-full object-contain ${
               experience.iconPadding ? "w-[72%] h-[72%]" : "w-full h-full"
             }`}
