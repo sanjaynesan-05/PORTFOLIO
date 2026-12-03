@@ -114,6 +114,27 @@ nav {
   -webkit-text-fill-color: transparent;
 }
 
+.purple-text-gradient {
+  background: linear-gradient(to top, #8e44ec, #c471f5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.yellow-text-gradient {
+  background: linear-gradient(to top, #f7b733, #fceabb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.white-text-gradient {
+  background: linear-gradient(to top, #bdbdbd, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* canvas- styles */
 .canvas-loader {
   font-size: 10px;

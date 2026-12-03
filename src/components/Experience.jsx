@@ -29,7 +29,10 @@ const ExperienceCard = ({ experience }) => {
           <img
             src={experience.icon}
             alt={experience.company_name}
-            className="bg-gradient-to-r from-[#4c75f2] via-[#8e44ec] to-[#c471f5] text-transparent bg-clip-text font-extrabold tracking-wider"
+            className={`rounded-full object-contain ${
+              experience.iconPadding ? "w-[72%] h-[72%]" : "w-full h-full"
+            }`}
+            loading="lazy"
           />
         </div>
       }
@@ -63,7 +66,12 @@ const ExperienceCard = ({ experience }) => {
 const Experience = () => {
   return (
     <>
-      <motion.div variants={textVariant()}>
+      <motion.div
+        variants={textVariant()}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.5 }}
+      >
         <p className={`${styles.sectionSubText} text-center`}>
           What I have done so far
         </p>

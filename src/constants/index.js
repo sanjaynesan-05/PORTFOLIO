@@ -5,6 +5,10 @@ import JSN from "../assets/company/JSN.webp";
 import Infomedia from "../assets/company/Infomedia.webp";
 import nandainfotech from "../assets/company/nandainfotech.webp";
 import iintern from "../assets/company/iintern.png";
+import atom from "../assets/company/atom-logo.webp";
+import church from "../assets/company/church.webp";
+import icct25 from "../assets/company/icct25.webp";
+import icct26 from "../assets/company/icct26.webp";
 
 // 🖼️ Project Images
 import project2 from "../assets/kebaluxe.webp";
@@ -47,6 +51,7 @@ export const navLinks = [
   { id: "tech", title: "Skills" },
   { id: "projects", title: "Projects" },
   { id: "designs", title: "Designs" },
+  { id: "media", title: "Media" },
   { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
@@ -54,8 +59,10 @@ export const navLinks = [
 
 // 👨‍💻 Services
 export const services = [
-  { title: "Full-Stack Developer", icon: creator },
-  { title: "UI/UX Designer", icon: web },
+  { title: "Social Media Manager", icon: creator },
+  { title: "Media Lead & Content Creator", icon: web },
+  { title: "Graphic & Brand Designer", icon: creator },
+  { title: "Full-Stack Developer", icon: web },
 ];
 
 // 💻 Technologies
@@ -93,20 +100,32 @@ export const technologies = [
   { name: "PowerBI", icon: powerbi, category: "Visualization" },
 ];
 
-// 🧑‍💼 Experiences
+// 🧑‍💼 Experiences (chronological: first to last)
 export const experiences = [
   {
-    title: "Graphic Designer",
-    company_name: "Freelancing",
+    title: "Founder | Creative Designer",
+    company_name: "JSN DESIGNS",
     icon: JSN,
     iconBg: "#383E56",
-    date: "2023 - present",
+    date: "2023 - Present",
     points: [
-      "Designed logos, posters, banners, and social media graphics for events and campaigns",
-      "Created visually engaging content using Figma, Canva, and Adobe Photoshop",
-      "Worked on UI mockups and design systems for web and mobile platforms",
-      "Delivered brand-consistent designs tailored to client and project needs",
-      "Managed revisions, feedback, and communication independently with clients",
+      "Work on creative design projects, branding, promotional materials, and visual communication",
+      "Design logos, posters, banners, and social media creatives for events and campaigns",
+      "Develop creative concepts with a focus on professional presentation and visual consistency",
+      "Handle client requirements, revisions, and design deliverables independently",
+    ],
+  },
+  {
+    title: "Media Lead & Volunteer",
+    company_name: "C.S.I St Peter's Church – Church Media Team",
+    icon: church,
+    iconBg: "#ffffff",
+    date: "2023 - Present",
+    points: [
+      "Create promotional posters and creative materials for church events and activities",
+      "Handle content promotion and digital communication for church programmes",
+      "Coordinate and manage media activities, supporting event promotions and creative requirements",
+      "Develop visually appealing content that communicates events and engages the community",
     ],
   },
   {
@@ -118,9 +137,35 @@ export const experiences = [
     points: [
       "Completed hands-on training in data visualization and analytical techniques",
       "Worked collaboratively on team-based data projects and dashboards",
-      "Demonstrated sincerity, dedication, and result-oriented mindset",
       "Practiced real-world problem solving with data tools and visual platforms",
-      "Appreciated for work ethic and contribution during the internship",
+    ],
+  },
+  {
+    title: "Head of Media Team",
+    company_name: "ATOM – College Department Media Team",
+    icon: atom,
+    iconBg: "#ffffff",
+    iconPadding: true,
+    date: "Late 2024 - Present",
+    points: [
+      "Lead the department's media team, managing departmental media activities for nearly two years",
+      "Drive media planning, creative execution, and digital communication for department events",
+      "Produce promotional media and visual content supporting departmental initiatives",
+      "Coordinate team members and media responsibilities to present department activities effectively",
+      "Maintain a consistent and engaging digital presence for the department",
+    ],
+  },
+  {
+    title: "Technical & Media Lead",
+    company_name: "ICCT'25 – International Conference",
+    icon: icct25,
+    iconBg: "#ffffff",
+    iconPadding: true,
+    date: "October 2024 - January 2025",
+    points: [
+      "Handled technical setup and media responsibilities for the conference",
+      "Designed promotional creatives and managed event communication",
+      "Supported event media coordination and documentation",
     ],
   },
   {
@@ -134,7 +179,6 @@ export const experiences = [
       "Built features using React, Node.js, and MongoDB",
       "Collaborated with senior developers in agile sprints",
       "Performed debugging, testing, and documentation tasks",
-      "Gained exposure to full-stack workflows and deployment processes",
     ],
   },
   {
@@ -151,17 +195,102 @@ export const experiences = [
     ],
   },
   {
-    title: "Founder | Creative Designer",
-    company_name: "JSN DESIGNS",
-    icon: JSN,
-    iconBg: "#383E56",
-    date: "Present",
+    title: "Technical & Media Lead",
+    company_name: "ICCT'26 – International Conference",
+    icon: icct26,
+    iconBg: "#ffffff",
+    iconPadding: true,
+    date: "October 2025 - January 2026",
     points: [
-      "Work on creative design projects, branding, promotional materials, and visual communication",
-      "Develop creative concepts with a focus on professional presentation and visual consistency",
-      "Handle creative project requirements and design deliverables",
+      "Led technical and media operations for the conference",
+      "Planned and executed event promotions, creatives, and digital communication",
+      "Coordinated event media coverage and on-ground technical support",
     ],
   },
+];
+
+// 📣 Media & Social — roles, competencies, strengths
+export const mediaRoles = [
+  {
+    role: "Head of Media Team",
+    org: "ATOM",
+    date: "Late 2024 – Present",
+    logos: [atom],
+  },
+  {
+    role: "Media Lead & Volunteer",
+    org: "C.S.I St Peter's Church",
+    date: "2023 – Present",
+    logos: [church],
+  },
+  {
+    role: "Technical & Media Lead",
+    org: "ICCT'25 & ICCT'26",
+    date: "Oct 2024 – Jan 2026",
+    logos: [icct25, icct26],
+  },
+];
+
+export const mediaCompetencies = [
+  {
+    title: "Social Media & Marketing",
+    icon: "fas fa-hashtag",
+    skills: [
+      "Content Creation",
+      "Content Planning",
+      "Social Media Management",
+      "Content Promotion",
+      "Event Promotion",
+      "Digital Communication",
+      "Audience Engagement",
+      "Brand Building",
+    ],
+  },
+  {
+    title: "Design & Creative",
+    icon: "fas fa-palette",
+    skills: [
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Canva",
+      "Poster Designing",
+      "Visual Branding",
+      "Typography",
+      "Layout Design",
+      "Creative Direction",
+      "Visual Storytelling",
+    ],
+  },
+  {
+    title: "Digital Media",
+    icon: "fas fa-clapperboard",
+    skills: [
+      "Digital Content Production",
+      "Promotional Media",
+      "Social Media Creatives",
+      "Event Media Coordination",
+      "Digital Storytelling",
+    ],
+  },
+  {
+    title: "AI & Productivity",
+    icon: "fas fa-wand-magic-sparkles",
+    skills: [
+      "Generative AI Tools",
+      "AI-Assisted Content Workflows",
+      "Microsoft Office",
+      "Digital Collaboration Tools",
+    ],
+  },
+];
+
+export const strengths = [
+  "Creative Thinking",
+  "Visual Communication",
+  "Team Collaboration",
+  "Event Coordination",
+  "Adaptability",
+  "Time Management",
 ];
 
 // 🚀 Projects
@@ -237,3 +366,4 @@ export { default as Experience } from "../components/Experience";
 export { default as Works } from "../components/Works";
 export { default as Contact } from "../components/Contact";
 export { default as Designs } from "../components/Designs";
+export { default as MediaSocial } from "../components/MediaSocial";

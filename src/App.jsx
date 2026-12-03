@@ -11,6 +11,7 @@ const Navbar = lazy(() => import("./components/Navbar"));
 const Tech = lazy(() => import("./components/Tech"));
 const Works = lazy(() => import("./components/Works"));
 const Designs = lazy(() => import("./components/Designs"));
+const MediaSocial = lazy(() => import("./components/MediaSocial"));
 const DesignGallery = lazy(() => import("./components/DesignGallery"));
 
 // 🧩 Non-lazy (small component)
@@ -34,6 +35,7 @@ const HomePage = () => (
     <Tech />
     <Works />
     <Designs gradientColor="rgba(255,255,255,0.05)" />
+    <MediaSocial />
     <Experience />
     <div className="relative z-0">
       <Contact />

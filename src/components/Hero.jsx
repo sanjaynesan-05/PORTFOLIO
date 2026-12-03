@@ -6,6 +6,8 @@ import {
   faRobot,
   faBrain,
   faRocket,
+  faBullhorn,
+  faHashtag,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { styles } from "../styles";
@@ -23,6 +25,9 @@ const TYPEWRITER_TEXTS = [
   "📐 Every pixel, every line — with purpose.",
   "🚀 React. FastAPI. Tailwind. TypeScript.",
   "🎨 UI/UX • Motion • Brand Identity • Speed",
+  "📣 Content • Campaigns • Community",
+  "📱 Social media that people stop scrolling for.",
+  "🎬 Head of ATOM Media • Church Media Lead",
 ];
 
 const Typewriter = React.memo(() => {
@@ -80,7 +85,7 @@ const Hero = () => {
             grainUrl="/assets/grain.png"
             miniAvatarUrl={logo}
             name="Sanjay Nesan J"
-            title="Full Stack Developer & Graphic Designer"
+            title="Developer • Media Lead • Designer"
             handle="sanjuu"
             status="Online"
             contactText="Let's Connect"
@@ -125,8 +130,9 @@ const Hero = () => {
           </h1>
 
           <p className="text-gray-300 mt-4 text-sm sm:text-base">
-            I build & brand — crafting fast, functional code and clean design.
-            A full-stack developer and visual designer blending art & logic.
+            I build, brand & broadcast — crafting fast, functional code, clean
+            design, and social media content that connects. A full-stack
+            developer, media team lead, and visual storyteller blending art & logic.
           </p>
 
           <Typewriter />
@@ -134,6 +140,8 @@ const Hero = () => {
           <div className="flex gap-6 text-[#f02d5a] text-xl sm:text-2xl justify-center sm:justify-start mb-6">
             <FontAwesomeIcon icon={faCode} title="Full-Stack Developer" />
             <FontAwesomeIcon icon={faPalette} title="Graphic Design" />
+            <FontAwesomeIcon icon={faHashtag} title="Social Media Management" />
+            <FontAwesomeIcon icon={faBullhorn} title="Digital Media & Promotion" />
             <FontAwesomeIcon icon={faRobot} title="AI Enthusiast" />
             <FontAwesomeIcon icon={faBrain} title="Machine Learning" />
             <FontAwesomeIcon icon={faRocket} title="Creative Vision" />

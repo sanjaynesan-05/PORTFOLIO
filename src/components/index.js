@@ -8,6 +8,7 @@ import Works from "./Works";
 import Contact from "./Contact";
 import CanvasLoader from "./Loader";
 import Designs from "./Designs";
+import MediaSocial from "./MediaSocial";
 
 // 🧩 Export All Components
 export {
@@ -20,4 +21,5 @@ export {
   Contact,
   CanvasLoader,
   Designs,
+  MediaSocial,
 };

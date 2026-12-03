@@ -49,7 +49,7 @@ const About = () => {
 
       <div className="mt-6 flex flex-col items-center justify-center w-full">
         <p className="text-secondary text-[17px] max-w-3xl leading-[28px] text-center font-bold justify-center">
-          I’m a creative technologist blending design aesthetics with full-stack precision. With 3+ years of experience, I build seamless digital products from concept to deployment. I specialize in React, Node.js, and design tools like Figma & Adobe Suite. I love exploring new technologies, contributing to open source, and sharing knowledge. I believe the best digital work happens where logic meets imagination.
+          I’m a creative technologist and media lead who blends design, storytelling, and full-stack precision. As Head of ATOM, my department’s media team, and Media Lead at C.S.I St Peter’s Church, I plan content, run promotions, and build engaging digital presence for events and communities. As the founder of JSN DESIGNS, I craft branding and visual identities, and as a developer I ship web products with React and Node.js. I believe the best digital work happens where logic meets imagination.
         </p>
       </div>
 
