@@ -95,6 +95,18 @@
   will-change: transform;
 }
 
+/* Pause the moving rows while the section is off-screen */
+.gridMotion-paused .row {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row.scroll-left,
+  .row.scroll-right {
+    animation: none;
+  }
+}
+
 .row__item {
   position: relative;
 }
@@ -162,5 +174,58 @@
 
   .gridMotion-subtitle {
     font-size: 1rem;
+  }
+}
+
+/* === Call-to-action (View Full Gallery) === */
+.gridMotion-action {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.gridMotion-cta {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(9, 3, 37, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gridMotion-cta:hover {
+  background: #fff;
+  color: #090325;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 44px rgba(255, 255, 255, 0.18);
+}
+
+.gridMotion-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .gridMotion-action {
+    bottom: 24px;
+  }
+
+  .gridMotion-cta {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.95rem;
   }
 }

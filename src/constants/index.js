@@ -47,6 +47,7 @@ export const navLinks = [
   { id: "tech", title: "Skills" },
   { id: "projects", title: "Projects" },
   { id: "designs", title: "Designs" },
+  { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
 
@@ -147,6 +148,18 @@ export const experiences = [
       "Built responsive and user-centric interfaces using modern web technologies",
       "Collaborated with cross-functional teams to deliver high-quality digital solutions",
       "Drove innovation in design systems and development workflows",
+    ],
+  },
+  {
+    title: "Founder | Creative Designer",
+    company_name: "JSN DESIGNS",
+    icon: JSN,
+    iconBg: "#383E56",
+    date: "Present",
+    points: [
+      "Work on creative design projects, branding, promotional materials, and visual communication",
+      "Develop creative concepts with a focus on professional presentation and visual consistency",
+      "Handle creative project requirements and design deliverables",
     ],
   },
 ];

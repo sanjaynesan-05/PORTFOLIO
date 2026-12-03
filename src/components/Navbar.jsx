@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.webp";
 import { styles } from "../styles";
@@ -13,22 +13,33 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const lastScrollY = useRef(0);
+  const ticking = useRef(false);
 
+  // Scroll handling: one passive listener, throttled to animation frames,
+  // and React state only updates when a value actually changes.
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setShowNavbar(currentScrollY < lastScrollY || currentScrollY < 100);
-      setLastScrollY(currentScrollY);
-
-      if (currentScrollY < 100 && location.pathname === "/") {
-        setActive("");
+    const update = () => {
+      ticking.current = false;
+      const y = window.scrollY;
+      const show = y < lastScrollY.current || y < 100;
+      lastScrollY.current = y;
+      setShowNavbar((prev) => (prev === show ? prev : show));
+      setScrolled((prev) => (prev === y > 100 ? prev : y > 100));
+      if (y < 100 && location.pathname === "/") {
+        setActive((prev) => (prev === "" ? prev : ""));
       }
     };
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(update);
+    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY, location.pathname]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (location.pathname === "/" && active !== "") {
@@ -64,56 +75,70 @@ const Navbar = () => {
     };
   }, [location.pathname]);
 
-  const handleNavClick = (title, id) => {
-    setActive(title);
+  // When arriving on the home page with a hash (e.g. /#designs from the
+  // gallery page), wait for the lazy-loaded section to render, then scroll.
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    let tries = 0;
+    const timer = setInterval(() => {
+      const section = document.getElementById(id);
+      if (section || ++tries > 40) {
+        clearInterval(timer);
+        section?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 100);
+    return () => clearInterval(timer);
+  }, [location.pathname, location.hash, location.key]);
+
+  const handleNavClick = (id) => {
+    setActive(id);
     setToggle(false);
 
-    if (id === "projects" || id === "designs") {
-      navigate(`/${id}`);
-      return;
-    }
-
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => {
-        const section = document.getElementById(id);
-        section?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 300);
+      navigate(`/#${id}`);
     } else {
       const section = document.getElementById(id);
       section?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
+  // Keep the latest click handler in a ref so the items array below can stay
+  // referentially stable. PillNav rebuilds its GSAP timelines (and replays its
+  // intro animation) whenever `items` changes, so a new array per render was
+  // causing heavy re-work on every scroll.
+  const navClickRef = useRef(handleNavClick);
+  navClickRef.current = handleNavClick;
+
+  const pillItems = useMemo(
+    () =>
+      navLinks.map((nav) => ({
+        href: `/#${nav.id}`,
+        label: nav.title,
+        onClick: (e) => {
+          e.preventDefault();
+          navClickRef.current(nav.id);
+        },
+      })),
+    []
+  );
+
   return (
     <nav
       className={`
         ${styles.paddingX}
         w-full flex items-center py-4 fixed top-0 z-[100]
-        transition-all duration-300 ease-in-out
+        transition-[transform,background-color] duration-300 ease-in-out
         ${showNavbar ? "translate-y-0" : "-translate-y-[120%]"}
-        ${lastScrollY > 100 ? "bg-primary/80 backdrop-blur-md shadow-lg" : "bg-transparent"}
+        ${scrolled ? "bg-primary/90 shadow-lg" : "bg-transparent"}
       `}
     >
       <div className="w-full flex justify-center items-center max-w-7xl mx-auto">
         <PillNav
           logo={logo}
           logoAlt="Sanjay Nesan Logo"
-          items={navLinks.map((nav) => ({
-            href: (nav.id === "projects" || nav.id === "designs") ? `/${nav.id}` : `/#${nav.id}`,
-            label: nav.title,
-            onClick: (e) => {
-              if (nav.id !== "projects" && nav.id !== "designs") {
-                e.preventDefault();
-              }
-              handleNavClick(nav.title, nav.id);
-            }
-          }))}
-          activeHref={
-            (active === "projects" || active === "designs")
-              ? `/${active}`
-              : `/#${active}`
-          }
+          items={pillItems}
+          activeHref={`/#${active}`}
           baseColor="#e2e8f0"
           pillColor="#090325"
           hoveredPillTextColor="#000000"

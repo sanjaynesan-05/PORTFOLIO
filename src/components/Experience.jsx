@@ -16,9 +16,7 @@ const ExperienceCard = ({ experience }) => {
   return (
     <VerticalTimelineElement
       contentStyle={{
-        background: "rgba(255, 255, 255, 0.05)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
+        background: "rgba(16, 13, 37, 0.85)",
         boxShadow: "0 8px 32px rgba(0, 0, 0, 0.5)",
         border: "1px solid rgba(255, 255, 255, 0.1)",
         color: "#fff",
@@ -88,4 +86,4 @@ const Experience = () => {
   );
 };
 
-export default SectionWrapper(Experience, "work");
+export default SectionWrapper(Experience, "experience");

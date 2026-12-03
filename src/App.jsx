@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // 🔀 Lazy-loaded Components
 const About = lazy(() => import("./components/About"));
@@ -11,6 +11,7 @@ const Navbar = lazy(() => import("./components/Navbar"));
 const Tech = lazy(() => import("./components/Tech"));
 const Works = lazy(() => import("./components/Works"));
 const Designs = lazy(() => import("./components/Designs"));
+const DesignGallery = lazy(() => import("./components/DesignGallery"));
 
 // 🧩 Non-lazy (small component)
 import Footer from "./components/Footer";
@@ -41,18 +42,10 @@ const HomePage = () => (
   </Suspense>
 );
 
-// 📂 Projects Route
-const ProjectsPage = () => (
+// 🖼️ Full Design Gallery Route
+const DesignGalleryPage = () => (
   <Suspense fallback={<Loader />}>
-    <Works />
-    <Footer />
-  </Suspense>
-);
-
-// 🎨 Designs Route
-const DesignsPage = () => (
-  <Suspense fallback={<Loader />}>
-    <Designs gradientColor="rgba(255,255,255,0.05)" />
+    <DesignGallery />
     <Footer />
   </Suspense>
 );
@@ -75,8 +68,10 @@ const App = () => {
         </Suspense>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/designs" element={<DesignsPage />} />
+          {/* Old standalone pages now redirect to their home-page sections */}
+          <Route path="/projects" element={<Navigate to="/#projects" replace />} />
+          <Route path="/designs" element={<Navigate to="/#designs" replace />} />
+          <Route path="/designs/gallery" element={<DesignGalleryPage />} />
         </Routes>
       </div>
     </BrowserRouter>

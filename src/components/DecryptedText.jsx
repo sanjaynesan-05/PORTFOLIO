@@ -86,13 +86,14 @@ export default function DecryptedText({
     };
 
     useEffect(() => {
-        if (animateOn === 'view') {
+        if (animateOn === 'view' && !hasAnimated) {
             const observer = new IntersectionObserver(
                 (entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting && !hasAnimated) {
                             setHasAnimated(true);
                             startScramble();
+                            observer.disconnect();
                         }
                     });
                 },
@@ -103,9 +104,7 @@ export default function DecryptedText({
                 observer.observe(containerRef.current);
             }
 
-            return () => {
-                if (containerRef.current) observer.unobserve(containerRef.current);
-            };
+            return () => observer.disconnect();
         }
     }, [animateOn, hasAnimated, text, speed, maxIterations, sequential, revealDirection, characters, useOriginalCharsOnly]);
 
@@ -124,6 +123,10 @@ export default function DecryptedText({
             if (intervalRef.current) clearInterval(intervalRef.current);
         }
     }, [animateOn, isHovering, text, speed, maxIterations, sequential, revealDirection, characters, useOriginalCharsOnly]);
+
+    useEffect(() => () => {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+    }, []);
 
     return (
         <motion.span

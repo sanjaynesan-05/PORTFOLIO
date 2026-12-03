@@ -30,7 +30,7 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
 
           {/* Hover Overlay Content */}
           <div
-            className={`absolute inset-0 z-10 bg-black/50 backdrop-blur-sm text-white px-5 py-6 flex flex-col justify-end items-start transition-all duration-500 ease-in-out ${
+            className={`absolute inset-0 z-10 bg-black/70 text-white px-5 py-6 flex flex-col justify-end items-start transition-[opacity,transform] duration-500 ease-in-out ${
               hovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -90,4 +90,4 @@ const Works = () => {
   );
 };
 
-export default SectionWrapper(Works, "");
+export default SectionWrapper(Works, "projects");

@@ -64,7 +64,7 @@ const Contact = () => {
         Contact
       </h2>
 
-      <div className="relative z-20 flex flex-col lg:flex-row gap-10 max-w-6xl mx-auto bg-white/5 backdrop-blur-xl rounded-2xl p-6 sm:p-10 border border-white/10 shadow-lg">
+      <div className="relative z-20 flex flex-col lg:flex-row gap-10 max-w-6xl mx-auto bg-[#0d0a22]/85 rounded-2xl p-6 sm:p-10 border border-white/10 shadow-lg">
         {/* 📥 Form */}
         <form
           ref={formRef}

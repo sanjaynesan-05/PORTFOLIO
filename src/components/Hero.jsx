@@ -15,41 +15,52 @@ import logo from "../assets/logo.webp";
 import heroBg from "../assets/herobg.webp";
 import DecryptedText from "./DecryptedText";
 
-const Hero = () => {
+// Typewriter lives in its own component so its frequent state updates
+// re-render only this <p>, not the whole hero (profile card, decrypt text...).
+const TYPEWRITER_TEXTS = [
+  "🧠 I don’t just build apps — I engineer experiences.",
+  "🎯 Design sharp. Code sharper.",
+  "📐 Every pixel, every line — with purpose.",
+  "🚀 React. FastAPI. Tailwind. TypeScript.",
+  "🎨 UI/UX • Motion • Brand Identity • Speed",
+];
+
+const Typewriter = React.memo(() => {
   const [currentText, setCurrentText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const texts = [
-    "🧠 I don’t just build apps — I engineer experiences.",
-    "🎯 Design sharp. Code sharper.",
-    "📐 Every pixel, every line — with purpose.",
-    "🚀 React. FastAPI. Tailwind. TypeScript.",
-    "🎨 UI/UX • Motion • Brand Identity • Speed",
-  ];
-
   useEffect(() => {
+    const current = TYPEWRITER_TEXTS[currentIndex];
+    let delay = isDeleting ? 50 : 100;
+    if (!isDeleting && currentText.length === current.length) delay = 2000;
+
     const timeout = setTimeout(() => {
-      const current = texts[currentIndex];
       if (!isDeleting) {
         if (currentText.length < current.length) {
           setCurrentText(current.substring(0, currentText.length + 1));
         } else {
-          setTimeout(() => setIsDeleting(true), 2000);
+          setIsDeleting(true);
         }
+      } else if (currentText.length > 0) {
+        setCurrentText(current.substring(0, currentText.length - 1));
       } else {
-        if (currentText.length > 0) {
-          setCurrentText(current.substring(0, currentText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setCurrentIndex((prev) => (prev + 1) % texts.length);
-        }
+        setIsDeleting(false);
+        setCurrentIndex((prev) => (prev + 1) % TYPEWRITER_TEXTS.length);
       }
-    }, isDeleting ? 50 : 100);
+    }, delay);
 
     return () => clearTimeout(timeout);
   }, [currentText, currentIndex, isDeleting]);
 
+  return (
+    <p className="text-sm text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-pink-400 font-mono mt-3 mb-6 min-h-[24px]">
+      {currentText}
+    </p>
+  );
+});
+
+const Hero = () => {
   return (
     <section
       className="relative w-full h-screen mx-auto overflow-hidden"
@@ -118,9 +129,7 @@ const Hero = () => {
             A full-stack developer and visual designer blending art & logic.
           </p>
 
-          <p className="text-sm text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-pink-400 font-mono mt-3 mb-6 min-h-[24px]">
-            {currentText}
-          </p>
+          <Typewriter />
 
           <div className="flex gap-6 text-[#f02d5a] text-xl sm:text-2xl justify-center sm:justify-start mb-6">
             <FontAwesomeIcon icon={faCode} title="Full-Stack Developer" />

@@ -1,201 +1,192 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
+
+/**
+ * Full-screen "letter glitch" background.
+ *
+ * Performance notes (this runs behind the whole site, so it must be cheap):
+ * - Only cells that actually change are redrawn (no full-canvas repaint per frame).
+ * - Colour transitions use a precomputed table of fillStyle strings (no per-frame
+ *   string building / regex parsing).
+ * - Rendering is capped at ~30fps and pauses automatically when the tab is hidden.
+ * - Devices with "reduce motion" enabled get a single static frame.
+ */
+
+const FONT_SIZE = 16;
+const CHAR_W = 10;
+const CHAR_H = 20;
+const FRAME_MS = 1000 / 30;
+const STEPS = 6; // colour transition steps (~200ms at 30fps)
+const MAX_DPR = 1.5;
+
+const hexToRgb = (hex) => {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
 
 const LetterGlitch = ({
-  glitchColors = ['#2b4539', '#61dca3', '#61b3dc'],
+  glitchColors = ["#2b4539", "#61dca3", "#61b3dc"],
   glitchSpeed = 50,
   centerVignette = false,
   outerVignette = true,
   smooth = true,
-  characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789'
+  characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789",
 }) => {
   const canvasRef = useRef(null);
-  const animationRef = useRef(null);
-  const letters = useRef([]);
-  const grid = useRef({ columns: 0, rows: 0 });
-  const context = useRef(null);
-  const lastGlitchTime = useRef(Date.now());
-
-  const lettersAndSymbols = Array.from(characters);
-
-  const fontSize = 16;
-  const charWidth = 10;
-  const charHeight = 20;
-
-  const getRandomChar = () => {
-    return lettersAndSymbols[Math.floor(Math.random() * lettersAndSymbols.length)];
-  };
-
-  const getRandomColor = () => {
-    return glitchColors[Math.floor(Math.random() * glitchColors.length)];
-  };
-
-  const hexToRgb = hex => {
-    const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-    hex = hex.replace(shorthandRegex, (m, r, g, b) => {
-      return r + r + g + g + b + b;
-    });
-
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result
-      ? {
-          r: parseInt(result[1], 16),
-          g: parseInt(result[2], 16),
-          b: parseInt(result[3], 16)
-        }
-      : null;
-  };
-
-  const interpolateColor = (start, end, factor) => {
-    const result = {
-      r: Math.round(start.r + (end.r - start.r) * factor),
-      g: Math.round(start.g + (end.g - start.g) * factor),
-      b: Math.round(start.b + (end.b - start.b) * factor)
-    };
-    return `rgb(${result.r}, ${result.g}, ${result.b})`;
-  };
-
-  const calculateGrid = (width, height) => {
-    const columns = Math.ceil(width / charWidth);
-    const rows = Math.ceil(height / charHeight);
-    return { columns, rows };
-  };
-
-  const initializeLetters = (columns, rows) => {
-    grid.current = { columns, rows };
-    const totalLetters = columns * rows;
-    letters.current = Array.from({ length: totalLetters }, () => ({
-      char: getRandomChar(),
-      color: getRandomColor(),
-      targetColor: getRandomColor(),
-      colorProgress: 1
-    }));
-  };
-
-  const resizeCanvas = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
-
-    const dpr = window.devicePixelRatio || 1;
-    const rect = parent.getBoundingClientRect();
-
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
-
-    if (context.current) {
-      context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    const { columns, rows } = calculateGrid(rect.width, rect.height);
-    initializeLetters(columns, rows);
-
-    drawLetters();
-  };
-
-  const drawLetters = () => {
-    if (!context.current || letters.current.length === 0) return;
-    const ctx = context.current;
-    const { width, height } = canvasRef.current.getBoundingClientRect();
-    ctx.clearRect(0, 0, width, height);
-    ctx.font = `${fontSize}px monospace`;
-    ctx.textBaseline = 'top';
-
-    letters.current.forEach((letter, index) => {
-      const x = (index % grid.current.columns) * charWidth;
-      const y = Math.floor(index / grid.current.columns) * charHeight;
-      ctx.fillStyle = letter.color;
-      ctx.fillText(letter.char, x, y);
-    });
-  };
-
-  const updateLetters = () => {
-    if (!letters.current || letters.current.length === 0) return;
-
-    const updateCount = Math.max(1, Math.floor(letters.current.length * 0.05));
-
-    for (let i = 0; i < updateCount; i++) {
-      const index = Math.floor(Math.random() * letters.current.length);
-      if (!letters.current[index]) continue;
-
-      letters.current[index].char = getRandomChar();
-      letters.current[index].targetColor = getRandomColor();
-
-      if (!smooth) {
-        letters.current[index].color = letters.current[index].targetColor;
-        letters.current[index].colorProgress = 1;
-      } else {
-        letters.current[index].colorProgress = 0;
-      }
-    }
-  };
-
-  const handleSmoothTransitions = () => {
-    let needsRedraw = false;
-    letters.current.forEach(letter => {
-      if (letter.colorProgress < 1) {
-        letter.colorProgress += 0.05;
-        if (letter.colorProgress > 1) letter.colorProgress = 1;
-
-        const startRgb = hexToRgb(letter.color);
-        const endRgb = hexToRgb(letter.targetColor);
-        if (startRgb && endRgb) {
-          letter.color = interpolateColor(startRgb, endRgb, letter.colorProgress);
-          needsRedraw = true;
-        }
-      }
-    });
-
-    if (needsRedraw) {
-      drawLetters();
-    }
-  };
-
-  const animate = () => {
-    const now = Date.now();
-    if (now - lastGlitchTime.current >= glitchSpeed) {
-      updateLetters();
-      drawLetters();
-      lastGlitchTime.current = now;
-    }
-
-    if (smooth) {
-      handleSmoothTransitions();
-    }
-
-    animationRef.current = requestAnimationFrame(animate);
-  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
-    context.current = canvas.getContext('2d');
-    resizeCanvas();
-    animate();
+    const chars = Array.from(characters);
+    const palette = glitchColors.map(hexToRgb);
+    const P = palette.length;
 
-    let resizeTimeout;
+    // colorTable[(from * P + to) * (STEPS + 1) + step] -> "rgb(r,g,b)"
+    const colorTable = [];
+    for (let f = 0; f < P; f++) {
+      for (let t = 0; t < P; t++) {
+        for (let s = 0; s <= STEPS; s++) {
+          const k = s / STEPS;
+          const [r1, g1, b1] = palette[f];
+          const [r2, g2, b2] = palette[t];
+          colorTable.push(
+            `rgb(${Math.round(r1 + (r2 - r1) * k)},${Math.round(
+              g1 + (g2 - g1) * k
+            )},${Math.round(b1 + (b2 - b1) * k)})`
+          );
+        }
+      }
+    }
+    const colorOf = (from, to, step) =>
+      colorTable[(from * P + to) * (STEPS + 1) + step];
 
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        cancelAnimationFrame(animationRef.current);
-        resizeCanvas();
-        animate();
-      }, 100);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let cols = 0;
+    let rows = 0;
+    let total = 0;
+    let charIdx, fromC, toC, step; // typed arrays, one entry per cell
+    let active = new Set(); // cells currently transitioning colour
+    let rafId = 0;
+    let lastFrame = 0;
+    let lastGlitch = 0;
+
+    const rand = (n) => (Math.random() * n) | 0;
+
+    const drawCell = (i) => {
+      const x = (i % cols) * CHAR_W;
+      const y = ((i / cols) | 0) * CHAR_H;
+      ctx.clearRect(x, y, CHAR_W, CHAR_H);
+      ctx.fillStyle = colorOf(fromC[i], toC[i], step[i]);
+      ctx.fillText(chars[charIdx[i]], x, y);
     };
 
-    window.addEventListener('resize', handleResize);
+    const setup = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const { width, height } = parent.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${FONT_SIZE}px monospace`;
+      ctx.textBaseline = "top";
+
+      cols = Math.ceil(width / CHAR_W);
+      rows = Math.ceil(height / CHAR_H);
+      total = cols * rows;
+      charIdx = new Uint8Array(total);
+      fromC = new Uint8Array(total);
+      toC = new Uint8Array(total);
+      step = new Uint8Array(total);
+      active = new Set();
+
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < total; i++) {
+        charIdx[i] = rand(chars.length);
+        const c = rand(P);
+        fromC[i] = c;
+        toC[i] = c;
+        step[i] = STEPS;
+        drawCell(i);
+      }
+    };
+
+    const glitch = () => {
+      const count = Math.max(1, Math.floor(total * 0.05));
+      for (let n = 0; n < count; n++) {
+        const i = rand(total);
+        // Start the new transition from the cell's current (settled) colour
+        const current = step[i] >= STEPS ? toC[i] : fromC[i];
+        charIdx[i] = rand(chars.length);
+        fromC[i] = current;
+        toC[i] = rand(P);
+        if (smooth) {
+          step[i] = 0;
+          active.add(i);
+        } else {
+          step[i] = STEPS;
+        }
+        drawCell(i);
+      }
+    };
+
+    const loop = (now) => {
+      rafId = requestAnimationFrame(loop);
+      if (now - lastFrame < FRAME_MS) return;
+      lastFrame = now;
+
+      if (now - lastGlitch >= glitchSpeed) {
+        lastGlitch = now;
+        glitch();
+      }
+
+      if (active.size) {
+        active.forEach((i) => {
+          if (step[i] < STEPS) step[i]++;
+          if (step[i] >= STEPS) active.delete(i);
+          drawCell(i);
+        });
+      }
+    };
+
+    setup();
+    if (!reduceMotion) rafId = requestAnimationFrame(loop);
+
+    let resizeTimer;
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        // Ignore small height-only changes (mobile URL bar show/hide) to avoid
+        // expensive full re-initialisation while scrolling on phones.
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (w === lastW && Math.abs(h - lastH) < 150) return;
+        lastW = w;
+        lastH = h;
+        setup();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
-      cancelAnimationFrame(animationRef.current);
-      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(rafId);
+      clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [glitchSpeed, smooth]);
+  }, [glitchSpeed, smooth, characters, glitchColors.join(",")]);
 
   return (
     <div className="relative w-full h-full bg-black overflow-hidden">

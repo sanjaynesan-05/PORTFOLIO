@@ -6,15 +6,36 @@ const GridMotion = ({
   gradientColor = "black",
   title = "Design Showcase",
   subtitle = "Posters • Logos • Thumbnails",
+  action = null,
 }) => {
   const gridRef = useRef(null);
   const rowRefs = useRef([]);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [inView, setInView] = useState(false);
+  const [seen, setSeen] = useState(false); // load tile images only when near view
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", handleResize);
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile((prev) => (prev === mobile ? prev : mobile));
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Only run the moving-rows animation while the section is on screen.
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setSeen(true);
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const totalItems = isMobile ? 15 : 28;
@@ -26,8 +47,17 @@ const GridMotion = ({
     ...Array(Math.max(0, totalItems - items.length)).fill(null),
   ].slice(0, totalItems);
 
+  const isImage = (content) =>
+    typeof content === "string" &&
+    (content.startsWith("http") ||
+      content.startsWith("data:") ||
+      content.includes("/assets/"));
+
   return (
-    <div className="noscroll loading" ref={gridRef}>
+    <div
+      className={`noscroll loading ${inView ? "" : "gridMotion-paused"}`}
+      ref={gridRef}
+    >
       <section
         className="intro"
         style={{
@@ -59,12 +89,14 @@ const GridMotion = ({
                   return (
                     <div key={colIndex} className="row__item">
                       <div className="tile-inner">
-                        {typeof content === "string" &&
-                        (content.startsWith("http") ||
-                          content.includes("/assets/")) ? (
+                        {isImage(content) ? (
                           <div
                             className="tile-img"
-                            style={{ backgroundImage: `url(${content})` }}
+                            style={
+                              seen
+                                ? { backgroundImage: `url(${content})` }
+                                : undefined
+                            }
                           />
                         ) : (
                           <div className="tile-content">
@@ -84,11 +116,12 @@ const GridMotion = ({
             {displayItems.map((content, i) => (
               <div className="mobile-tile" key={i}>
                 <div className="tile-inner">
-                  {typeof content === "string" &&
-                  (content.startsWith("http") || content.includes("/assets/")) ? (
+                  {isImage(content) ? (
                     <div
                       className="tile-img"
-                      style={{ backgroundImage: `url(${content})` }}
+                      style={
+                        seen ? { backgroundImage: `url(${content})` } : undefined
+                      }
                     />
                   ) : (
                     <div className="tile-content">{content ?? "•"}</div>
@@ -98,6 +131,8 @@ const GridMotion = ({
             ))}
           </div>
         )}
+
+        {action && <div className="gridMotion-action">{action}</div>}
 
         <div className="fullview" />
       </section>

@@ -17,7 +17,7 @@ const ServiceCard = ({ index, title, icon }) => {
       className="w-full sm:w-[240px] cursor-pointer"
     >
       <div className="green-pink-gradient p-[1px] rounded-[20px] shadow-card transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(191,97,255,0.4)]">
-        <div className="bg-tertiary/80 backdrop-blur-sm rounded-[20px] py-6 px-8 min-h-[260px] flex flex-col items-center justify-center text-center">
+        <div className="bg-tertiary/90 rounded-[20px] py-6 px-8 min-h-[260px] flex flex-col items-center justify-center text-center">
           <img src={icon} alt={title} className="w-16 h-16 object-contain mb-4 drop-shadow-lg" />
           <h3 className="text-white text-[18px] font-semibold">{title}</h3>
         </div>
@@ -31,7 +31,7 @@ const About = () => {
   return (
     <div className="w-full relative isolate p-4">
       {/* 🌌 Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#8e44ec]/20 blur-[120px] -z-10 rounded-full pointer-events-none mix-blend-screen" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#8e44ec]/20 blur-[120px] -z-10 rounded-full pointer-events-none" />
 
       <div className="flex flex-col items-center justify-center w-full">
         <h2 className={`${styles.sectionHeadText} text-center tracking-wide`}>

@@ -84,13 +84,22 @@ const ProfileCard = ({
     const wrap = wrapRef.current;
     if (!card || !wrap) return;
 
+    let moveRaf = 0;
+    let lastEvent = null;
     const handleMove = (e) => {
-      const rect = card.getBoundingClientRect();
-      updateTransform(e.clientX - rect.left, e.clientY - rect.top, card, wrap);
+      lastEvent = e;
+      if (moveRaf) return;
+      moveRaf = requestAnimationFrame(() => {
+        moveRaf = 0;
+        const rect = card.getBoundingClientRect();
+        updateTransform(lastEvent.clientX - rect.left, lastEvent.clientY - rect.top, card, wrap);
+      });
     };
 
     const handleEnter = () => wrap.classList.add("active");
     const handleLeave = (e) => {
+      cancelAnimationFrame(moveRaf);
+      moveRaf = 0;
       animateToCenter(e.offsetX, e.offsetY, card, wrap);
       wrap.classList.remove("active");
     };
@@ -108,8 +117,20 @@ const ProfileCard = ({
       card.removeEventListener("pointerenter", handleEnter);
       card.removeEventListener("pointermove", handleMove);
       card.removeEventListener("pointerleave", handleLeave);
+      cancelAnimationFrame(moveRaf);
     };
   }, [enableTilt, updateTransform, animateToCenter]);
+
+  // Pause CSS animations while the card is off-screen
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      wrap.classList.toggle("pc-offscreen", !entry.isIntersecting);
+    });
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, []);
 
   const cardStyle = useMemo(() => ({
     "--icon": iconUrl ? `url(${iconUrl})` : "none",
